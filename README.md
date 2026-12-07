@@ -13,7 +13,7 @@ Un dépôt qui installe ton environnement IA, étape par étape, avec Claude com
 
 ## Ce qu'il te faut avant
 
-- Un Mac.
+- Un ordinateur, Mac ou Windows.
 - Un abonnement Claude Pro au minimum (claude.ai).
 - Entre 30 et 45 minutes tranquilles.
 - Tes accès aux outils que tu utilises (Notion, Fathom, Cal.com...). Pas besoin de les préparer, Claude te guide.
@@ -31,7 +31,7 @@ Copie tout le bloc ci-dessous (le même texte est dans le fichier `PROMPT-ENTREE
 ```
 Je veux installer mon environnement IA Offbound.
 
-Télécharge le dépôt https://github.com/offbound-fr/setup-ia-offbound dans le dossier ~/Documents/Setup-IA-Offbound avec git clone. Si git n'est pas installé, télécharge le zip de la branche main (https://github.com/offbound-fr/setup-ia-offbound/archive/refs/heads/main.zip) et dézippe-le pour que son contenu soit directement dans ~/Documents/Setup-IA-Offbound. Si ce dossier existe déjà, ne le retélécharge pas, ouvre son fichier progression.md et reprends là où on s'est arrêtés.
+Télécharge le dépôt https://github.com/offbound-fr/setup-ia-offbound dans le dossier Setup-IA-Offbound de mon dossier Documents avec git clone (sur Mac : ~/Documents/Setup-IA-Offbound ; sur Windows : %USERPROFILE%\Documents\Setup-IA-Offbound). Si git n'est pas installé, télécharge le zip de la branche main (https://github.com/offbound-fr/setup-ia-offbound/archive/refs/heads/main.zip) et dézippe-le pour que son contenu soit directement dans ce dossier. Si ce dossier existe déjà, ne le retélécharge pas, ouvre son fichier progression.md et reprends là où on s'est arrêtés.
 
 Ensuite lis le fichier AGENTS.md en entier et suis les étapes dans l'ordre, une seule à la fois. Avant chaque étape, dis-moi en une phrase ce qu'on va faire et pourquoi. À la fin de chaque étape, prouve-moi qu'elle est terminée avant de passer à la suivante. Je ne suis pas technique, parle simple.
 ```
@@ -52,11 +52,11 @@ Claude récupère la dernière version, te montre ce qui a changé (voir `CHANGE
 
 ## Règles de sécurité
 
-- **Aucune clé dans le chat, jamais.** Une clé API, c'est comme un mot de passe. Les clés se saisissent uniquement dans la fenêtre masquée que Claude ouvre sur ton Mac.
+- **Aucune clé dans le chat, jamais.** Une clé API, c'est comme un mot de passe. Les clés se saisissent uniquement dans la fenêtre masquée que Claude ouvre sur ton ordinateur.
 - Si tu as collé une clé dans le chat par erreur, dis-le à Claude. Tu la révoques chez l'outil, tu en recrées une, et tu la saisis dans la fenêtre masquée.
 - Claude te demande ton accord avant d'installer quoi que ce soit ou de modifier un fichier en dehors du dossier du setup.
 - Claude ne supprime rien.
-- Tes clés restent sur ton Mac, dans `~/.config/secrets/api-keys.env`. Elles ne sont jamais envoyées à Offbound.
+- Tes clés restent sur ton ordinateur, dans `~/.config/secrets/api-keys.env` (Mac) ou `%USERPROFILE%\.config\secrets\api-keys.env` (Windows). Elles ne sont jamais envoyées à Offbound.
 
 ## Ce que contient le dépôt
 
@@ -66,7 +66,7 @@ Claude récupère la dernière version, te montre ce qui a changé (voir `CHANGE
 | `AGENTS.md` | Les règles de Claude pendant l'installation |
 | `etapes/` | Les 7 étapes, une par fichier |
 | `modeles/` | Le modèle du fichier principal de ton cerveau IA |
-| `scripts/` | Le script qui enregistre une clé en sécurité, et celui qui vérifie tout |
+| `scripts/` | Le script qui enregistre une clé en sécurité, et celui qui vérifie tout (versions Mac à la racine, versions Windows dans `scripts/windows/`) |
 | `skills/` | Les 3 skills installés à l'étape 6 |
 | `CHANGELOG.md` | Ce qui change à chaque version |
 

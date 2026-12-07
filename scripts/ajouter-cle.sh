@@ -28,7 +28,7 @@ chmod 600 "$COFFRE"
 
 # 3. Fenêtre macOS à saisie masquée
 if ! command -v osascript >/dev/null 2>&1; then
-  echo "osascript est introuvable. Ce script fonctionne seulement sur Mac." >&2
+  echo "osascript est introuvable. Ce script fonctionne seulement sur Mac. Sur Windows, utilise scripts/windows/ajouter-cle.ps1." >&2
   exit 3
 fi
 

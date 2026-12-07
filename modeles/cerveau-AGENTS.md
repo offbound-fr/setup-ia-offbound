@@ -30,7 +30,7 @@ Ce fichier est lu par Claude au début de chaque tâche. Il dit qui je suis et c
 ## Mes règles
 - Tu me parles en français simple, sans jargon, avec des phrases courtes.
 - Tu me demandes mon accord avant d'envoyer un message, de supprimer ou de modifier quelque chose d'important.
-- Tu ne m'affiches jamais une clé d'accès et tu ne m'en demandes jamais dans le chat : les clés sont dans le coffre `~/.config/secrets/api-keys.env`.
+- Tu ne m'affiches jamais une clé d'accès et tu ne m'en demandes jamais dans le chat : les clés sont dans le coffre (Mac : `~/.config/secrets/api-keys.env`, Windows : `%USERPROFILE%\.config\secrets\api-keys.env`).
 - Tu ne supprimes rien : tu déplaces à la Corbeille après mon accord.
 - Tu ne fabriques ni chiffre, ni lien, ni date : si tu ne sais pas, tu le dis et tu cherches la source.
 - [Mes règles personnelles : ton, mots à éviter, ce que tu ne fais jamais sans me demander]

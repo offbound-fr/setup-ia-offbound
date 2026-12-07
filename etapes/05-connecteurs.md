@@ -24,7 +24,7 @@
       - Notion : « Liste 3 pages récentes de mon Notion. »
       - Slack : « Liste les noms de 3 canaux auxquels je suis abonné. »
    5. Montre au client la réponse obtenue et demande-lui si elle correspond bien à la réalité. C'est la preuve.
-4. **Claude dans Chrome.** Cherche la page officielle actuelle qui explique comment installer l'extension, guide le client pour l'installer depuis la boutique officielle de Chrome, puis teste : « Ouvre un nouvel onglet sur https://example.com et dis-moi le titre de la page. » Précise au client que l'extension ne voit que les onglets qu'il lui confie, et qu'il doit être connecté au bon compte dans ce Chrome.
+4. **Claude dans Chrome.** Cherche la page officielle actuelle qui explique comment installer l'extension, guide le client pour l'installer depuis la boutique officielle de Chrome, puis teste : « Ouvre un nouvel onglet sur https://example.com et dis-moi le titre de la page. » Précise au client que l'extension ne voit que les onglets qu'il lui confie, et qu'il doit être connecté au bon compte dans ce Chrome. C'est la même démarche sur Mac et sur Windows. Si le client n'a pas Chrome sur son ordinateur, propose de l'installer depuis la page officielle de Google Chrome (accord d'abord).
 5. **Rappelle le principe.** Désormais, au lieu de demander « comment faire X dans mon outil », le client demande « fais X dans mon outil ». Claude agit, et propose avant d'écrire, d'envoyer ou de modifier quoi que ce soit.
 
 ## Règles

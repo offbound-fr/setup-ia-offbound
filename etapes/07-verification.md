@@ -5,10 +5,16 @@
 ## Ce que tu fais (Claude guide)
 
 1. **Annonce l'étape** : « On lance la vérification complète, et je te fais un résumé. »
-2. **Lance le script** :
-   ```
-   ~/Documents/Setup-IA-Offbound/scripts/verifier.sh
-   ```
+2. **Lance le script de ton système.**
+   - Mac :
+     ```
+     bash ~/Documents/Setup-IA-Offbound/scripts/verifier.sh
+     ```
+   - Windows (PowerShell) :
+     ```
+     powershell -ExecutionPolicy Bypass -File "$HOME\Documents\Setup-IA-Offbound\scripts\windows\verifier.ps1"
+     ```
+
 3. **Montre le résultat tel quel** au client. Chaque ligne est `OK` ou `À FAIRE`.
 4. **Pour chaque ligne `À FAIRE`**, explique en une phrase ce qui manque, et propose de le corriger tout de suite en revenant à l'étape concernée. Ignore les lignes qui concernent un outil que le client n'utilise pas (note-le dans `progression.md`). Relance le script après correction.
 5. **Résume en cinq lignes** ce qui est installé : le cerveau IA, le coffre, les clés, les connecteurs, les skills.
@@ -23,7 +29,7 @@
 
 ## Preuve à montrer
 
-La sortie complète de `scripts/verifier.sh`, avec zéro `À FAIRE` non expliqué.
+La sortie complète du script `verifier` de ton système (`scripts/verifier.sh` ou `scripts\windows\verifier.ps1`), avec zéro `À FAIRE` non expliqué.
 
 ## À la fin
 
