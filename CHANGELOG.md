@@ -2,6 +2,15 @@
 
 Chaque version dit ce qui change. Quand le client met à jour son setup, Claude lit ce fichier et guide sur les étapes nouvelles ou modifiées.
 
+## v1.3 (2026-12-07)
+
+La boîte à assets du cerveau IA.
+
+- `ressources/` contient maintenant `marque/` (logo et `charte.md` : couleurs, polices, ton) et `photos/` (un sous-dossier par client ou projet, décrit dans `INDEX.md`).
+- L'étape 3 aide à la remplir : charte, logo, 5 à 10 photos renommées et décrites. Étape non bloquante.
+- Le modèle du cerveau ajoute une règle : pour une page, un artefact ou un visuel, Claude prend les couleurs, le logo et les photos dans cette boîte, jamais d'image inventée.
+- Mise à jour depuis la v1.2 : Claude crée les deux dossiers et les deux modèles s'ils manquent, sans toucher au reste.
+
 ## v1.2 (2026-12-07)
 
 Connecteurs d'abord, une seule fenêtre pour les clés.

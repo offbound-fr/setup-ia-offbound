@@ -52,4 +52,9 @@ Cette liste vient de l'étape « Tes outils ». Pour chaque outil, j'écris s'il
 - `journal/` : une note par jour, nommée `AAAA-MM-JJ.md`, avec ce qui a été fait.
 - `projets/` : un dossier par projet, avec un fichier `README.md` qui dit où on en est.
 - `a-faire.md` : ce qui reste à faire, une ligne par tâche.
-- `ressources/` : documents de référence (offre, tarifs, charte, modèles de mails et de contrats).
+- `ressources/` : documents de référence (offre, tarifs, modèles de mails et de contrats).
+- `ressources/marque/` : mon logo et ma charte (`charte.md` : couleurs, polices, ton).
+- `ressources/photos/` : mes photos, un sous-dossier par client ou projet, toutes décrites dans `INDEX.md`.
+
+## Règle pour les visuels, les pages et les artefacts
+Quand tu fais une page, un artefact ou un visuel pour moi, prends mes couleurs et mes polices dans `ressources/marque/charte.md`, mon logo dans `ressources/marque/`, et mes images dans `ressources/photos/` en t'aidant de `INDEX.md`. N'utilise que les photos marquées avec accord. Jamais d'image inventée présentée comme réelle, jamais de faux logo. S'il manque une image, dis-le-moi.
