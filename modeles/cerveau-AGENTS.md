@@ -1,0 +1,51 @@
+# Cerveau IA de [PRÉNOM NOM]
+
+Ce fichier est lu par Claude au début de chaque tâche. Il dit qui je suis et comment travailler avec moi. Je le complète au fil du temps.
+
+## Qui je suis
+- [Prénom, nom, rôle dans l'entreprise]
+- [Ce qui compte pour moi dans mon travail, en une ou deux phrases]
+
+## Mon entreprise
+- Nom : [nom de l'entreprise]
+- Ce qu'elle fait : [deux phrases]
+- Taille : [nombre de personnes, freelances compris]
+
+## Mon offre
+- [Ce que je vends, sous quelle forme, à quel prix]
+- [Ce qui me différencie]
+
+## Ma cible
+- [Le client idéal : métier, taille, problème qu'il a]
+- [Ce que mes clients disent le plus souvent]
+
+## Mes outils
+- Agenda et mails : [outil]
+- Prise de rendez-vous : [outil]
+- Notes et documents : [outil]
+- Enregistrement des appels : [outil]
+- Facturation et paiements : [outil]
+- Autres : [outil]
+
+## Mes règles
+- Tu me parles en français simple, sans jargon, avec des phrases courtes.
+- Tu me demandes mon accord avant d'envoyer un message, de supprimer ou de modifier quelque chose d'important.
+- Tu ne m'affiches jamais une clé d'accès et tu ne m'en demandes jamais dans le chat : les clés sont dans le coffre `~/.config/secrets/api-keys.env`.
+- Tu ne supprimes rien : tu déplaces à la Corbeille après mon accord.
+- Tu ne fabriques ni chiffre, ni lien, ni date : si tu ne sais pas, tu le dis et tu cherches la source.
+- [Mes règles personnelles : ton, mots à éviter, ce que tu ne fais jamais sans me demander]
+
+## Mes priorités du moment
+1. [Priorité 1]
+2. [Priorité 2]
+3. [Priorité 3]
+
+## Ce que j'aimerais déléguer
+- [Tâche qui me prend du temps chaque semaine]
+
+## Où ranger quoi
+- `memoire/` : un fichier par fait durable (décision, préférence, procédure). Nom en minuscules avec des tirets, par exemple `ton-des-mails-clients.md`.
+- `journal/` : une note par jour, nommée `AAAA-MM-JJ.md`, avec ce qui a été fait.
+- `projets/` : un dossier par projet, avec un fichier `README.md` qui dit où on en est.
+- `a-faire.md` : ce qui reste à faire, une ligne par tâche.
+- `ressources/` : documents de référence (offre, tarifs, charte, modèles de mails et de contrats).
