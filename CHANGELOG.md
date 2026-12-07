@@ -2,6 +2,17 @@
 
 Chaque version dit ce qui change. Quand le client met à jour son setup, Claude lit ce fichier et guide sur les étapes nouvelles ou modifiées.
 
+## v1.2 (2026-12-07)
+
+Connecteurs d'abord, une seule fenêtre pour les clés.
+
+- Nouvel ordre : 1 Claude Desktop, 2 Tes outils, 3 Cerveau IA, 4 Connecteurs, 5 Clés (optionnelle), 6 Skills, 7 Vérification. Les fichiers de `etapes/` sont renumérotés.
+- Nouvelle étape 2 « Tes outils » : un questionnaire court sur tes outils du quotidien. La liste est écrite dans `progression.md`, puis dans la section « Mes outils » de ton cerveau IA.
+- L'étape 4 passe en premier sur les connecteurs officiels : pour chaque outil de ta liste, Claude cherche dans l'annuaire des connecteurs, te dit à quoi il servira pour toi, le branche et le teste par une lecture. Elle ajoute pour tout le monde GitHub, Vercel et Supabase (la stack pour faire un site) et l'extension Claude dans Chrome, avec un tableau « outil, à quoi ça sert, connecteur ou clé ».
+- L'étape 5 (le coffre et les clés) devient optionnelle : seulement pour les outils sans connecteur. Tu colles toutes tes clés dans une seule fenêtre masquée, avec un champ par clé : `scripts/ajouter-cles.sh` (Mac) et `scripts/windows/ajouter-cles.ps1` (Windows). Les scripts à une seule clé restent pour les ajouts ponctuels. Sans clé à fournir, l'étape est ignorée.
+- `verifier.sh` et `verifier.ps1` contrôlent aussi la liste d'outils du cerveau, ne demandent plus de clé, et testent seulement les clés présentes dans le coffre. Les connecteurs sont listés par Claude à l'étape 7.
+- Pour mettre à jour depuis la 1.0 ou la 1.1 : écris « Mets à jour mon setup Offbound ». Claude renumérote ton `progression.md` et te propose l'étape 2.
+
 ## v1.1 (2026-12-07)
 
 Compatible Windows.

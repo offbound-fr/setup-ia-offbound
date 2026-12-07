@@ -1,5 +1,6 @@
 ﻿# Vérifie l'installation du setup IA Offbound (Windows).
 # Ne montre jamais une clé : seulement des noms et des codes de réponse.
+# Les connecteurs ne se testent pas ici : Claude liste avec toi ceux testés à l'étape 4.
 # Chaque point affiche OK ou À FAIRE. Le code de sortie est toujours 0.
 # Usage : powershell -ExecutionPolicy Bypass -File scripts\windows\verifier.ps1
 $ErrorActionPreference = 'Continue'
@@ -86,7 +87,7 @@ function Tester-Cle($var, $outil, $type, $url, $extra, $requis) {
     if ($code -eq '200') {
         Ok "Clé $var acceptée par $outil (réponse $code)"
     } elseif ($code -eq '401' -or $code -eq '403') {
-        AFaire "Clé $var refusée par $outil (réponse $code). Recrée la clé et relance ajouter-cle.ps1."
+        AFaire "Clé $var refusée par $outil (réponse $code). Recrée la clé et relance ajouter-cles.ps1 (ou ajouter-cle.ps1 pour une seule clé)."
     } elseif ($code -eq '000') {
         AFaire "Clé $var non testée (pas de connexion à $outil). Vérifie ta connexion internet."
     } else {
@@ -147,20 +148,39 @@ if ($AppTrouvee) {
 if (Test-Path -LiteralPath $Cerveau -PathType Container) {
     Ok "Dossier Cerveau-IA présent"
 } else {
-    AFaire "Dossier Documents\Cerveau-IA absent (étape 2)"
+    AFaire "Dossier Documents\Cerveau-IA absent (étape 3)"
 }
 foreach ($f in @('AGENTS.md', 'CLAUDE.md', 'a-faire.md')) {
     if (Test-Path -LiteralPath (Join-Path $Cerveau $f) -PathType Leaf) {
         Ok "Cerveau-IA/$f présent"
     } else {
-        AFaire "Cerveau-IA/$f absent (étape 2)"
+        AFaire "Cerveau-IA/$f absent (étape 3)"
     }
 }
 foreach ($d in @('memoire', 'journal', 'projets', 'ressources')) {
     if (Test-Path -LiteralPath (Join-Path $Cerveau $d) -PathType Container) {
         Ok "Cerveau-IA/$d/ présent"
     } else {
-        AFaire "Cerveau-IA/$d/ absent (étape 2)"
+        AFaire "Cerveau-IA/$d/ absent (étape 3)"
+    }
+}
+
+# 2 bis. Liste d'outils dans le cerveau (section « Mes outils », sans crochet restant)
+$AgentsCerveau = Join-Path $Cerveau 'AGENTS.md'
+if (Test-Path -LiteralPath $AgentsCerveau -PathType Leaf) {
+    $Outils = @()
+    $dedans = $false
+    foreach ($ligne in [System.IO.File]::ReadAllLines($AgentsCerveau)) {
+        if ($ligne -match '^## Mes outils') { $dedans = $true; continue }
+        if ($ligne -match '^## ') { $dedans = $false }
+        if ($dedans -and $ligne.Trim().Length -gt 0) { $Outils += $ligne }
+    }
+    if ($Outils.Count -eq 0) {
+        AFaire "Section « Mes outils » vide dans Cerveau-IA/AGENTS.md (étapes 2 et 3)"
+    } elseif (@($Outils | Where-Object { $_.Contains('[') }).Count -gt 0) {
+        AFaire "Section « Mes outils » encore à compléter dans Cerveau-IA/AGENTS.md (étapes 2 et 3)"
+    } else {
+        Ok "Liste d'outils renseignée dans Cerveau-IA/AGENTS.md"
     }
 }
 
@@ -168,39 +188,49 @@ foreach ($d in @('memoire', 'journal', 'projets', 'ressources')) {
 if ((Test-Path -LiteralPath $ClaudeMd) -and (Select-String -LiteralPath $ClaudeMd -SimpleMatch 'Cerveau IA' -CaseSensitive -Quiet)) {
     Ok "Bloc « Cerveau IA » présent dans .claude\CLAUDE.md"
 } else {
-    AFaire "Bloc « Cerveau IA » absent de .claude\CLAUDE.md (étape 2)"
-}
-if ((Test-Path -LiteralPath $ClaudeMd) -and (Select-String -LiteralPath $ClaudeMd -SimpleMatch 'coffre' -Quiet)) {
-    Ok "Règle du coffre à clés présente dans .claude\CLAUDE.md"
-} else {
-    AFaire "Règle du coffre à clés absente de .claude\CLAUDE.md (étape 3)"
+    AFaire "Bloc « Cerveau IA » absent de .claude\CLAUDE.md (étape 3)"
 }
 
-# 4. Coffre à clés
+# 4. Coffre à clés : facultatif. Sans clé à ranger (tout passe par des connecteurs), il n'y en a pas.
 if (Test-Path -LiteralPath $Coffre -PathType Leaf) {
     if (Acces-Restreint $Coffre) {
         Ok "Coffre présent, accessible à toi seul"
     } else {
-        AFaire "Coffre présent mais d'autres comptes y ont accès (reprends l'étape 3 pour restreindre les droits)"
+        AFaire "Coffre présent mais d'autres comptes y ont accès (reprends l'étape 5 pour restreindre les droits)"
     }
     if ((Test-Path -LiteralPath $CoffreDir) -and (Acces-Restreint $CoffreDir)) {
         Ok "Dossier du coffre accessible à toi seul"
     } else {
-        AFaire "Dossier du coffre ouvert à d'autres comptes (reprends l'étape 3 pour restreindre les droits)"
+        AFaire "Dossier du coffre ouvert à d'autres comptes (reprends l'étape 5 pour restreindre les droits)"
+    }
+    if ((Test-Path -LiteralPath $ClaudeMd) -and (Select-String -LiteralPath $ClaudeMd -SimpleMatch 'coffre' -Quiet)) {
+        Ok "Règle du coffre à clés présente dans .claude\CLAUDE.md"
+    } else {
+        AFaire "Règle du coffre à clés absente de .claude\CLAUDE.md (étape 5)"
     }
 } else {
-    AFaire "Coffre absent (étape 3)"
+    Ok "Pas de coffre à clés : aucune clé à ranger (étape 5 ignorée)"
 }
 
-# 5. Clés présentes (noms seulement, un appel de test, code de réponse affiché)
+# 5. Clés présentes dans le coffre (noms seulement, un appel de test, code de réponse affiché)
 if (Test-Path -LiteralPath $Coffre -PathType Leaf) {
-    Tester-Cle 'FATHOM_API_KEY' 'Fathom' 'xapikey' 'https://api.fathom.ai/external/v1/meetings' '' 'oui'
-    Tester-Cle 'CALCOM_API_KEY' 'Cal.com' 'bearer' 'https://api.cal.com/v2/me' 'cal-api-version: 2024-08-13' 'oui'
-    Tester-Cle 'NOTION_API_KEY' 'Notion' 'bearer' 'https://api.notion.com/v1/users/me' 'Notion-Version: 2022-06-28' 'oui'
+    Tester-Cle 'FATHOM_API_KEY' 'Fathom' 'xapikey' 'https://api.fathom.ai/external/v1/meetings' '' 'non'
+    Tester-Cle 'CALCOM_API_KEY' 'Cal.com' 'bearer' 'https://api.cal.com/v2/me' 'cal-api-version: 2024-08-13' 'non'
+    Tester-Cle 'NOTION_API_KEY' 'Notion' 'bearer' 'https://api.notion.com/v1/users/me' 'Notion-Version: 2022-06-28' 'non'
     Tester-Cle 'LEMLIST_API_KEY' 'Lemlist' 'basic_vide_cle' 'https://api.lemlist.com/api/team' '' 'non'
     Tester-Cle 'STRIPE_RESTRICTED_KEY' 'Stripe' 'basic_cle_vide' 'https://api.stripe.com/v1/balance' '' 'non'
-} else {
-    AFaire "Clés non testées (pas de coffre)"
+    # Les autres clés du coffre : le nom seulement, pas de test automatique
+    $Connues = @('FATHOM_API_KEY', 'CALCOM_API_KEY', 'NOTION_API_KEY', 'LEMLIST_API_KEY', 'STRIPE_RESTRICTED_KEY')
+    try {
+        foreach ($ligne in [System.IO.File]::ReadAllLines($Coffre)) {
+            if ($ligne -cmatch '^([A-Z][A-Z0-9_]*)=') {
+                $nomCle = $Matches[1]
+                if ($Connues -cnotcontains $nomCle) {
+                    Ok "Clé $nomCle présente (pas de test automatique, Claude la teste avec toi)"
+                }
+            }
+        }
+    } catch { }
 }
 
 # 6. Skills installés

@@ -2,6 +2,7 @@
 # Vérifie l'installation du setup IA Offbound.
 # Ne montre jamais une clé : seulement des noms et des codes de réponse.
 # Chaque point affiche OK ou À FAIRE.
+# Les connecteurs ne se testent pas ici : Claude liste avec toi ceux testés à l'étape 4.
 set -uo pipefail
 
 COFFRE_DIR="$HOME/.config/secrets"
@@ -68,7 +69,7 @@ tester_cle() {
   if [[ "$code" == "200" ]]; then
     ok "Clé ${var} acceptée par ${outil} (réponse ${code})"
   elif [[ "$code" == "401" || "$code" == "403" ]]; then
-    afaire "Clé ${var} refusée par ${outil} (réponse ${code}). Recrée la clé et relance ajouter-cle.sh."
+    afaire "Clé ${var} refusée par ${outil} (réponse ${code}). Recrée la clé et relance ajouter-cles.sh (ou ajouter-cle.sh pour une seule clé)."
   elif [[ "$code" == "000" ]]; then
     afaire "Clé ${var} non testée (pas de connexion à ${outil}). Vérifie ta connexion internet."
   else
@@ -90,36 +91,43 @@ fi
 if [[ -d "$CERVEAU" ]]; then
   ok "Dossier Cerveau-IA présent"
 else
-  afaire "Dossier ~/Documents/Cerveau-IA absent (étape 2)"
+  afaire "Dossier ~/Documents/Cerveau-IA absent (étape 3)"
 fi
 for f in AGENTS.md CLAUDE.md a-faire.md; do
   if [[ -f "$CERVEAU/$f" ]]; then
     ok "Cerveau-IA/$f présent"
   else
-    afaire "Cerveau-IA/$f absent (étape 2)"
+    afaire "Cerveau-IA/$f absent (étape 3)"
   fi
 done
 for d in memoire journal projets ressources; do
   if [[ -d "$CERVEAU/$d" ]]; then
     ok "Cerveau-IA/$d/ présent"
   else
-    afaire "Cerveau-IA/$d/ absent (étape 2)"
+    afaire "Cerveau-IA/$d/ absent (étape 3)"
   fi
 done
+
+# 2 bis. Liste d'outils dans le cerveau (section « Mes outils », sans crochet restant)
+if [[ -f "$CERVEAU/AGENTS.md" ]]; then
+  OUTILS="$(awk '/^## Mes outils/{f=1;next} /^## /{f=0} f && NF' "$CERVEAU/AGENTS.md")"
+  if [[ -z "$OUTILS" ]]; then
+    afaire "Section « Mes outils » vide dans Cerveau-IA/AGENTS.md (étapes 2 et 3)"
+  elif grep -q '\[' <<<"$OUTILS"; then
+    afaire "Section « Mes outils » encore à compléter dans Cerveau-IA/AGENTS.md (étapes 2 et 3)"
+  else
+    ok "Liste d'outils renseignée dans Cerveau-IA/AGENTS.md"
+  fi
+fi
 
 # 3. Bloc dans ~/.claude/CLAUDE.md
 if [[ -f "$CLAUDE_MD" ]] && grep -q "Cerveau IA" "$CLAUDE_MD" 2>/dev/null; then
   ok "Bloc « Cerveau IA » présent dans ~/.claude/CLAUDE.md"
 else
-  afaire "Bloc « Cerveau IA » absent de ~/.claude/CLAUDE.md (étape 2)"
-fi
-if [[ -f "$CLAUDE_MD" ]] && grep -qi "coffre" "$CLAUDE_MD" 2>/dev/null; then
-  ok "Règle du coffre à clés présente dans ~/.claude/CLAUDE.md"
-else
-  afaire "Règle du coffre à clés absente de ~/.claude/CLAUDE.md (étape 3)"
+  afaire "Bloc « Cerveau IA » absent de ~/.claude/CLAUDE.md (étape 3)"
 fi
 
-# 4. Coffre à clés
+# 4. Coffre à clés : facultatif. Sans clé à ranger (tout passe par des connecteurs), il n'y en a pas.
 if [[ -f "$COFFRE" ]]; then
   if [[ "$(droits "$COFFRE")" == "600" ]]; then
     ok "Coffre présent, droits 600"
@@ -131,19 +139,29 @@ if [[ -f "$COFFRE" ]]; then
   else
     afaire "Dossier du coffre en droits $(droits "$COFFRE_DIR") au lieu de 700 (chmod 700 ~/.config/secrets)"
   fi
+  if [[ -f "$CLAUDE_MD" ]] && grep -qi "coffre" "$CLAUDE_MD" 2>/dev/null; then
+    ok "Règle du coffre à clés présente dans ~/.claude/CLAUDE.md"
+  else
+    afaire "Règle du coffre à clés absente de ~/.claude/CLAUDE.md (étape 5)"
+  fi
 else
-  afaire "Coffre absent (étape 3)"
+  ok "Pas de coffre à clés : aucune clé à ranger (étape 5 ignorée)"
 fi
 
-# 5. Clés présentes (noms seulement, un appel de test, code de réponse affiché)
+# 5. Clés présentes dans le coffre (noms seulement, un appel de test, code de réponse affiché)
 if [[ -f "$COFFRE" ]]; then
-  tester_cle FATHOM_API_KEY  "Fathom"  xapikey "https://api.fathom.ai/external/v1/meetings" "" oui
-  tester_cle CALCOM_API_KEY  "Cal.com" bearer  "https://api.cal.com/v2/me" "cal-api-version: 2024-08-13" oui
-  tester_cle NOTION_API_KEY  "Notion"  bearer  "https://api.notion.com/v1/users/me" "Notion-Version: 2022-06-28" oui
+  tester_cle FATHOM_API_KEY  "Fathom"  xapikey "https://api.fathom.ai/external/v1/meetings" "" non
+  tester_cle CALCOM_API_KEY  "Cal.com" bearer  "https://api.cal.com/v2/me" "cal-api-version: 2024-08-13" non
+  tester_cle NOTION_API_KEY  "Notion"  bearer  "https://api.notion.com/v1/users/me" "Notion-Version: 2022-06-28" non
   tester_cle LEMLIST_API_KEY "Lemlist" basic_vide_cle "https://api.lemlist.com/api/team" "" non
   tester_cle STRIPE_RESTRICTED_KEY "Stripe" basic_cle_vide "https://api.stripe.com/v1/balance" "" non
-else
-  afaire "Clés non testées (pas de coffre)"
+  # Les autres clés du coffre : le nom seulement, pas de test automatique
+  while IFS= read -r AUTRE; do
+    case "$AUTRE" in
+      FATHOM_API_KEY|CALCOM_API_KEY|NOTION_API_KEY|LEMLIST_API_KEY|STRIPE_RESTRICTED_KEY) ;;
+      *) ok "Clé ${AUTRE} présente (pas de test automatique, Claude la teste avec toi)" ;;
+    esac
+  done < <(grep -E '^[A-Z][A-Z0-9_]*=' "$COFFRE" 2>/dev/null | cut -d= -f1)
 fi
 
 # 6. Skills installés

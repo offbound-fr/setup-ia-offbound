@@ -1,4 +1,4 @@
-# Étape 2 : le cerveau IA
+# Étape 3 : le cerveau IA
 
 **Pourquoi.** Claude ne se souvient de rien d'une conversation à l'autre. Le cerveau IA est un dossier sur ton ordinateur où Claude lit qui tu es au début de chaque tâche et note ce qu'il faut retenir à la fin. Plus tu l'utilises, plus Claude te connaît.
 
@@ -47,16 +47,17 @@ Cerveau-IA/
      ```
      Cette écriture évite le caractère invisible que PowerShell ajoute parfois en tête d'un fichier et qui casserait la ligne `@AGENTS.md`. Fais pareil pour tout fichier que tu écris ensuite : utilise ton outil d'écriture de fichiers plutôt qu'une redirection PowerShell (`>` ou `Out-File`).
    Mets dans `a-faire.md` un titre `# À faire` et une ligne d'exemple que le client pourra effacer.
-4. **Fais l'interview.** 8 questions, **une par une**, tu attends la réponse avant de poser la suivante. Si le client ne sait pas, note « à compléter » et continue. Les questions :
+4. **Fais l'interview.** 7 questions, **une par une**, tu attends la réponse avant de poser la suivante. Si le client ne sait pas, note « à compléter » et continue. Les questions :
    1. Comment tu t'appelles et quel est ton rôle dans l'entreprise ?
    2. Comment s'appelle ton entreprise et qu'est-ce qu'elle fait, en deux phrases ?
    3. Quelle est ton offre principale (ce que tu vends, à quel prix, sous quelle forme) ?
    4. Qui est ta cible (le client idéal : métier, taille, problème qu'il a) ?
-   5. Quels outils utilises-tu au quotidien (agenda, mails, CRM, facturation, visio, notes) ?
-   6. Quelles sont tes règles à toi (ton, mots à éviter, ce que Claude ne doit jamais faire sans te demander) ?
-   7. Quelles sont tes trois priorités du moment ?
-   8. Qu'est-ce qui te prend le plus de temps chaque semaine et que tu aimerais déléguer ?
-5. **Remplis `AGENTS.md`** du cerveau à partir de `modeles/cerveau-AGENTS.md` (copie le modèle, remplace les parties entre crochets par les réponses). Montre le résultat au client, corrige avec lui.
+   5. Quelles sont tes règles à toi (ton, mots à éviter, ce que Claude ne doit jamais faire sans te demander) ?
+   6. Quelles sont tes trois priorités du moment ?
+   7. Qu'est-ce qui te prend le plus de temps chaque semaine et que tu aimerais déléguer ?
+
+   Les outils ne se redemandent pas : ils viennent de l'étape 2.
+5. **Remplis `AGENTS.md`** du cerveau à partir de `modeles/cerveau-AGENTS.md` (copie le modèle, remplace les parties entre crochets par les réponses). La section « Mes outils » se remplit avec la liste de l'étape 2 (relis la section « Outils » de `progression.md`), une ligne par catégorie. Après chaque outil, écris `(branchement : à voir)` : à l'étape 4, tu remplaceras cette mention par `connecteur` ou `clé`. Aucun crochet ne doit rester dans cette section (le script de vérification le contrôle). Montre le résultat au client, corrige avec lui.
 6. **Ajoute le bloc « Cerveau IA » au fichier de règles globales `CLAUDE.md`** (Mac : `~/.claude/CLAUDE.md`, Windows : `%USERPROFILE%\.claude\CLAUDE.md`). Ce fichier est lu par Claude dans toutes les conversations.
    - **Montre d'abord le bloc** au client et demande son accord.
    - S'il n'existe pas : crée le dossier `.claude` et le fichier.
@@ -99,4 +100,4 @@ Ouvre une nouvelle conversation dans l'onglet Code et demande : « Qui suis-je e
 
 ## À la fin
 
-Mets à jour `progression.md` : étape 2 = fait. Annonce l'étape 3.
+Mets à jour `progression.md` : étape 3 = fait. Annonce l'étape 4.

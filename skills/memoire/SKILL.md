@@ -15,7 +15,7 @@ Tout se passe dans le dossier `Cerveau-IA`, dans les Documents de l'utilisateur 
 - `journal/` : un fichier par jour, nommé `AAAA-MM-JJ.md`.
 - `a-faire.md` : ce qui reste à faire.
 
-Si le dossier `Cerveau-IA` n'existe pas dans ses Documents, ne le crée pas toi-même : dis à l'utilisateur qu'il faut d'abord faire l'étape 2 du setup Offbound (le cerveau IA).
+Si le dossier `Cerveau-IA` n'existe pas dans ses Documents, ne le crée pas toi-même : dis à l'utilisateur qu'il faut d'abord faire l'étape 3 du setup Offbound (le cerveau IA).
 
 ## Ce qu'il faut faire
 

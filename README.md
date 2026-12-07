@@ -5,9 +5,10 @@ Un dépôt qui installe ton environnement IA, étape par étape, avec Claude com
 ## Ce que tu auras à la fin
 
 - Claude Desktop installé et bien réglé, avec l'onglet Code.
-- Un cerveau IA, c'est-à-dire un dossier de mémoire que Claude relit au début de chaque tâche : qui tu es, ton entreprise, tes règles, ce qui a été fait, ce qui reste à faire.
-- Un coffre pour tes clés d'accès, qui ne passent jamais par le chat.
-- Tes outils branchés (Notion, Gmail, Google Agenda, Slack si tu l'utilises, Chrome) pour que Claude agisse au lieu de te conseiller.
+- La liste de tes outils au quotidien (agenda, mails, notes, appels, CRM, prospection, paiements, design, site web).
+- Un cerveau IA, c'est-à-dire un dossier de mémoire que Claude relit au début de chaque tâche : qui tu es, ton entreprise, tes outils, tes règles, ce qui a été fait, ce qui reste à faire.
+- Tes outils branchés à Claude par les connecteurs officiels, quand il en existe un (par exemple Notion, Gmail, Google Agenda, Slack, Fathom, Canva, un CRM, Stripe), plus GitHub, Vercel et Supabase pour construire un site, et l'extension Claude dans Chrome. Claude agit au lieu de te conseiller.
+- Seulement si un de tes outils n'a pas de connecteur : un coffre pour ses clés d'accès. Tu les colles toutes d'un coup dans une seule fenêtre masquée, et elles ne passent jamais par le chat.
 - Trois skills prêts à l'emploi : un qui te pose les bonnes questions avant d'agir, un pour l'administratif en France, un pour la mémoire.
 - La méthode pour transformer tes propres process en skills.
 
@@ -64,9 +65,9 @@ Claude récupère la dernière version, te montre ce qui a changé (voir `CHANGE
 |---|---|
 | `PROMPT-ENTREE.md` | Le texte à coller pour démarrer |
 | `AGENTS.md` | Les règles de Claude pendant l'installation |
-| `etapes/` | Les 7 étapes, une par fichier |
+| `etapes/` | Les 7 étapes, une par fichier (la 5, les clés, est facultative) |
 | `modeles/` | Le modèle du fichier principal de ton cerveau IA |
-| `scripts/` | Le script qui enregistre une clé en sécurité, et celui qui vérifie tout (versions Mac à la racine, versions Windows dans `scripts/windows/`) |
+| `scripts/` | Les scripts qui enregistrent des clés en sécurité (plusieurs d'un coup, ou une seule), et celui qui vérifie tout (versions Mac à la racine, versions Windows dans `scripts/windows/`) |
 | `skills/` | Les 3 skills installés à l'étape 6 |
 | `CHANGELOG.md` | Ce qui change à chaque version |
 

@@ -20,12 +20,16 @@ Ce fichier est lu par Claude au début de chaque tâche. Il dit qui je suis et c
 - [Ce que mes clients disent le plus souvent]
 
 ## Mes outils
-- Agenda et mails : [outil]
-- Prise de rendez-vous : [outil]
-- Notes et documents : [outil]
-- Enregistrement des appels : [outil]
-- Facturation et paiements : [outil]
-- Autres : [outil]
+Cette liste vient de l'étape « Tes outils ». Pour chaque outil, j'écris s'il est branché à Claude par un connecteur ou par une clé.
+- Agenda et prise de rendez-vous : [outil, connecteur ou clé]
+- Mails et messagerie : [outil, connecteur ou clé]
+- Notes et documents : [outil, connecteur ou clé]
+- Appels enregistrés : [outil, connecteur ou clé]
+- Suivi des clients (CRM) : [outil, connecteur ou clé]
+- Prospection : [outil, connecteur ou clé]
+- Paiements et facturation : [outil, connecteur ou clé]
+- Design : [outil, connecteur ou clé]
+- Site web : [outil, connecteur ou clé]
 
 ## Mes règles
 - Tu me parles en français simple, sans jargon, avec des phrases courtes.

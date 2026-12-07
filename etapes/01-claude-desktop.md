@@ -21,7 +21,7 @@
 4. **Vérifie l'abonnement.** Demande au client quel abonnement il a. Il faut Claude Pro au minimum. Si tu as un doute sur ce que l'abonnement inclut aujourd'hui, cherche la page officielle (claude.ai) avant de répondre.
 5. **Vérifie le modèle.** Dis au client de regarder le nom du modèle affiché dans la zone de saisie, et de choisir le modèle le plus performant proposé pour son abonnement pour les tâches importantes. Ne cite pas de nom de modèle de mémoire, lis ce qui est affiché à l'écran avec lui.
 6. **Explique les deux habitudes qui changent tout.**
-   - **Un nouveau chat par tâche.** Une conversation longue devient lourde et Claude perd le fil. Une tâche = une conversation. Ce qui doit rester (décisions, faits) va dans le cerveau IA, que tu crées à l'étape suivante.
+   - **Un nouveau chat par tâche.** Une conversation longue devient lourde et Claude perd le fil. Une tâche = une conversation. Ce qui doit rester (décisions, faits) va dans le cerveau IA, que tu crées à l'étape 3.
    - **Parler en objectif, pas en consigne.** Au lieu de dire à Claude quoi faire pas à pas, tu lui donnes le résultat voulu et tu lui demandes la preuve. Le format :
      > Objectif : [ce que je veux obtenir]. Quand tu as fini, prouve-moi que c'est terminé.
      Exemple : « Objectif : avoir la liste de mes 3 prochains rendez-vous de la semaine dans un fichier. Quand tu as fini, prouve-moi que c'est terminé. »
